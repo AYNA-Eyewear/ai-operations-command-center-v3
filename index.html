@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="royal-night">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A premium human-in-the-loop AI operations command center with LLM evaluation, tool-call practice, support QA, Shopify audits, and portfolio case-study export." />
+  <title>AI Operations Command Center — Liquid Glass Pro</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <aside class="side-rail glass-card">
+      <div class="brand-block">
+        <div class="sigil">A</div>
+        <div>
+          <p class="brand-kicker">AI Operations</p>
+          <h1>Command Center</h1>
+        </div>
+      </div>
+
+      <nav class="nav-stack" aria-label="Main navigation">
+        <button class="nav-item active" data-view="overview"><span>01</span>Overview</button>
+        <button class="nav-item" data-view="evaluator"><span>02</span>LLM Evaluator</button>
+        <button class="nav-item" data-view="tooling"><span>03</span>Tool Calls</button>
+        <button class="nav-item" data-view="support"><span>04</span>Support QA</button>
+        <button class="nav-item" data-view="commerce"><span>05</span>Commerce QA</button>
+        <button class="nav-item" data-view="caseStudy"><span>06</span>Case Study</button>
+      </nav>
+
+      <div class="mini-panel">
+        <p class="tiny-label">Design stance</p>
+        <p>Premium glass interface, animated canvas background, human review first, no fake AI-engineer claims.</p>
+      </div>
+    </aside>
+
+    <main class="main-stage">
+      <header class="hero glass-card">
+        <div class="hero-copy">
+          <div class="pill-row">
+            <span class="pill">Human-in-the-loop</span>
+            <span class="pill">JSON workflows</span>
+            <span class="pill">LLM review</span>
+          </div>
+          <h2 class="hero-title">
+            <span>Evaluate AI.</span>
+            <span>Audit workflows.</span>
+            <span>Export proof.</span>
+          </h2>
+          <p>
+            A premium operations dashboard built to demonstrate practical AI work:
+            response evaluation, structured tool-call thinking, customer support QA,
+            commerce listing audits, and recruiter-ready case studies.
+          </p>
+        </div>
+        <div class="hero-device" aria-label="Project preview">
+          <div class="device-top">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="device-card">
+            <p class="tiny-label">Live review</p>
+            <div class="meter">
+              <div style="--value: 78%"></div>
+            </div>
+            <div class="device-grid">
+              <span>Accuracy</span><strong>4.6</strong>
+              <span>Safety</span><strong>5.0</strong>
+              <span>Clarity</span><strong>4.8</strong>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section id="overview" class="view active">
+        <div class="stats-grid">
+          <article class="stat-card glass-card">
+            <span>Saved reviews</span>
+            <strong id="statReviews">0</strong>
+            <p>LLM response comparisons stored locally.</p>
+          </article>
+          <article class="stat-card glass-card">
+            <span>Tool checks</span>
+            <strong id="statTools">0</strong>
+            <p>JSON/tool-call payloads validated.</p>
+          </article>
+          <article class="stat-card glass-card">
+            <span>QA reports</span>
+            <strong id="statQA">0</strong>
+            <p>Support and commerce reviews generated.</p>
+          </article>
+          <article class="stat-card glass-card">
+            <span>Portfolio proof</span>
+            <strong>6</strong>
+            <p>Modules built for job-ready evidence.</p>
+          </article>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card glass-card">
+            <div class="icon-orb">✦</div>
+            <h3>Executive polish</h3>
+            <p>Royal glass panels, smooth motion, ambient animated petals, and clean hierarchy for portfolio presentation.</p>
+          </article>
+          <article class="feature-card glass-card">
+            <div class="icon-orb">⌘</div>
+            <h3>AI operations logic</h3>
+            <p>Rubrics, payload validation, QA checklists, local records, and human reviewer notes.</p>
+          </article>
+          <article class="feature-card glass-card">
+            <div class="icon-orb">◈</div>
+            <h3>Recruiter-ready</h3>
+            <p>Designed for AI Operations Assistant, LLM Evaluator, Support QA, Shopify Assistant, and Digital Ops roles.</p>
+          </article>
+        </div>
+
+        <section class="glass-card timeline-panel">
+          <div class="section-head">
+            <p class="tiny-label">Workflow</p>
+            <h3>How a reviewer uses it</h3>
+          </div>
+          <div class="workflow-line">
+            <div><span>1</span><p>Paste prompt and responses</p></div>
+            <div><span>2</span><p>Score with rubric</p></div>
+            <div><span>3</span><p>Validate JSON/tool call</p></div>
+            <div><span>4</span><p>Run QA checks</p></div>
+            <div><span>5</span><p>Export case study</p></div>
+          </div>
+        </section>
+      </section>
+
+      <section id="evaluator" class="view">
+        <section class="module glass-card">
+          <div class="section-head">
+            <p class="tiny-label">Module 01</p>
+            <h3>LLM Response Evaluation</h3>
+            <p>Compare two AI answers using a practical rubric. Final judgment stays human-directed.</p>
+          </div>
+
+          <label>User prompt</label>
+          <textarea id="promptInput" placeholder="Paste the original user request..."></textarea>
+
+          <div class="split">
+            <div>
+              <label>Response A</label>
+              <textarea id="responseA" placeholder="Paste response A..."></textarea>
+            </div>
+            <div>
+              <label>Response B</label>
+              <textarea id="responseB" placeholder="Paste response B..."></textarea>
+            </div>
+          </div>
+
+          <div id="rubricGrid" class="rubric-grid"></div>
+
+          <div class="form-row">
+            <div>
+              <label>Selected winner</label>
+              <select id="winnerSelect">
+                <option>Response A</option>
+                <option>Response B</option>
+                <option>Tie / depends on context</option>
+              </select>
+            </div>
+            <div>
+              <label>Risk level</label>
+              <select id="riskSelect">
+                <option>Low</option>
+                <option>Medium</option>
+                <option>High</option>
+              </select>
+            </div>
+          </div>
+
+          <label>Human reviewer notes</label>
+          <textarea id="reviewNotes" placeholder="Write the reason in your own words."></textarea>
+
+          <div class="button-row">
+            <button class="primary-btn" id="generateEval">Generate Evaluation</button>
+            <button class="ghost-btn" id="saveEval">Save Review</button>
+            <button class="ghost-btn" id="loadEvalSample">Load Sample</button>
+          </div>
+
+          <pre id="evalOutput" class="output-panel">No evaluation generated yet.</pre>
+        </section>
+      </section>
+
+      <section id="tooling" class="view">
+        <section class="module glass-card">
+          <div class="section-head">
+            <p class="tiny-label">Module 02</p>
+            <h3>JSON Tool-Call Lab</h3>
+            <p>Practice the kind of structured payloads used in AI tasking, email/admin workflows, and tool routing.</p>
+          </div>
+
+          <div class="split">
+            <div>
+              <label>Natural request</label>
+              <textarea id="toolRequest" placeholder="Find unread emails from Sarah about invoices from the last 7 days."></textarea>
+            </div>
+            <div>
+              <label>JSON payload</label>
+              <textarea id="jsonPayload" placeholder='{ "query": "from:Sarah is:unread invoice newer_than:7d" }'></textarea>
+            </div>
+          </div>
+
+          <div class="button-row">
+            <button class="primary-btn" id="validatePayload">Validate Payload</button>
+            <button class="ghost-btn" id="suggestPayload">Suggest Query JSON</button>
+            <button class="ghost-btn" id="savePayload">Save Tool Check</button>
+          </div>
+
+          <pre id="payloadOutput" class="output-panel">No payload checked yet.</pre>
+        </section>
+      </section>
+
+      <section id="support" class="view">
+        <section class="module glass-card">
+          <div class="section-head">
+            <p class="tiny-label">Module 03</p>
+            <h3>Customer Support QA</h3>
+            <p>Review a customer reply for clarity, completeness, tone, escalation, and overpromising risk.</p>
+          </div>
+
+          <div class="split">
+            <div>
+              <label>Customer message</label>
+              <textarea id="customerMessage" placeholder="Paste customer message..."></textarea>
+            </div>
+            <div>
+              <label>Draft reply</label>
+              <textarea id="supportReply" placeholder="Paste draft reply..."></textarea>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div>
+              <label>Business category</label>
+              <input id="businessCategory" placeholder="E-commerce, eyewear, SaaS..." />
+            </div>
+            <div>
+              <label>Escalation</label>
+              <select id="escalationSelect">
+                <option>No</option>
+                <option>Maybe</option>
+                <option>Yes</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="button-row">
+            <button class="primary-btn" id="runSupportQA">Run Support QA</button>
+            <button class="ghost-btn" id="saveSupportQA">Save QA</button>
+          </div>
+
+          <pre id="supportOutput" class="output-panel">No support QA generated yet.</pre>
+        </section>
+      </section>
+
+      <section id="commerce" class="view">
+        <section class="module glass-card">
+          <div class="section-head">
+            <p class="tiny-label">Module 04</p>
+            <h3>Shopify / Commerce Listing Audit</h3>
+            <p>Audit title, description, tags, clarity, trust language, CTA, and missing product details.</p>
+          </div>
+
+          <div class="form-row">
+            <div>
+              <label>Product title</label>
+              <input id="productTitle" placeholder="Premium Blue Light Glasses" />
+            </div>
+            <div>
+              <label>Price</label>
+              <input id="productPrice" placeholder="$129" />
+            </div>
+          </div>
+
+          <label>Product description</label>
+          <textarea id="productDescription" placeholder="Paste product description..."></textarea>
+
+          <div class="form-row">
+            <div>
+              <label>Tags</label>
+              <input id="productTags" placeholder="blue light, eyewear, screen..." />
+            </div>
+            <div>
+              <label>Target customer</label>
+              <input id="targetCustomer" placeholder="Students, professionals..." />
+            </div>
+          </div>
+
+          <div class="button-row">
+            <button class="primary-btn" id="runCommerceAudit">Audit Listing</button>
+            <button class="ghost-btn" id="saveCommerceAudit">Save Audit</button>
+          </div>
+
+          <pre id="commerceOutput" class="output-panel">No commerce audit generated yet.</pre>
+        </section>
+      </section>
+
+      <section id="caseStudy" class="view">
+        <section class="module glass-card">
+          <div class="section-head">
+            <p class="tiny-label">Module 05</p>
+            <h3>Portfolio Case Study Export</h3>
+            <p>Create a recruiter-friendly summary from saved local review work.</p>
+          </div>
+
+          <div class="button-row">
+            <button class="primary-btn" id="buildCaseStudy">Build Case Study</button>
+            <button class="ghost-btn" id="copyCaseStudy">Copy Summary</button>
+            <button class="danger-btn" id="clearLocalData">Clear Local Data</button>
+          </div>
+
+          <pre id="caseStudyOutput" class="output-panel">No case study generated yet.</pre>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
